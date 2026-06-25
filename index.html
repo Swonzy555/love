@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freya ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(180deg,#0d0617,#1c0d25,#2a0d1f);
+min-height:100vh;
+overflow-x:hidden;
+color:white;
+}
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 10s linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120px);
+opacity:0;
+}
+}
+
+.container{
+max-width:430px;
+margin:auto;
+padding:25px 15px 50px;
+}
+
+.logo{
+font-family:'Dancing Script',cursive;
+font-size:70px;
+text-align:center;
+color:#ff7aa8;
+text-shadow:0 0 20px #ff4f8b;
+}
+
+.subtitle{
+text-align:center;
+color:#ffc4d7;
+margin-top:5px;
+margin-bottom:25px;
+}
+
+.card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:25px;
+padding:25px;
+margin-bottom:20px;
+box-shadow:0 0 30px rgba(255,0,100,.15);
+}
+
+.card h2{
+text-align:center;
+margin-bottom:15px;
+color:#ff98bc;
+}
+
+.card p{
+line-height:1.8;
+text-align:center;
+}
+
+.photo{
+height:250px;
+border-radius:25px;
+background:url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1200') center/cover;
+position:relative;
+overflow:hidden;
+}
+
+.photo::after{
+content:'Sən və Mən ❤️';
+position:absolute;
+bottom:15px;
+left:50%;
+transform:translateX(-50%);
+background:rgba(0,0,0,.4);
+padding:10px 20px;
+border-radius:30px;
+}
+
+.question{
+text-align:center;
+font-size:30px;
+margin-bottom:15px;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+}
+
+button{
+flex:1;
+padding:15px;
+border:none;
+border-radius:15px;
+font-size:18px;
+cursor:pointer;
+}
+
+.yes{
+background:#ff4f8b;
+color:white;
+}
+
+.no{
+background:transparent;
+border:1px solid #ff7aa8;
+color:white;
+}
+
+.player{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.cover{
+width:70px;
+height:70px;
+border-radius:50%;
+background:#ff4f8b;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+}
+
+.footer{
+text-align:center;
+font-size:32px;
+margin-top:20px;
+color:#ff8fb6;
+}
+
+#result{
+margin-top:15px;
+text-align:center;
+font-size:20px;
+color:#ffd1df;
+}
+
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+
+<div class="logo">Freya ❤️</div>
+
+<div class="subtitle">
+Sən mənim ən gözəl səbəbimsən...
+</div>
+
+<div class="card">
+<h2>Bağışla məni, Freya ❤️</h2>
+
+<p>
+Bilirəm ki, səni incitmişəm və buna görə çox peşmanam.
+Ürəyimdə tək bir istək var:
+səni yenidən güldürmək.
+</p>
+
+<br>
+
+<p>
+Sən mənim üçün çox dəyərlisən.
+Səni itirmək istəmirəm.
+</p>
+
+<br>
+
+<p style="font-size:24px;color:#ff8fb6">
+Səni çox sevirəm ❤️
+</p>
+</div>
+
+<div class="card photo"></div>
+
+<div class="card">
+<div class="question">
+Məni bağışlayarsan? 🥺
+</div>
+
+<div class="buttons">
+<button class="yes" onclick="love()">
+Bəli 💖
+</button>
+
+<button class="no" id="noBtn">
+Hələ yox 🥺
+</button>
+</div>
+
+<div id="result"></div>
+<div class="card">
+    <div class="player">
+        <div class="cover">🎵</div>
+
+        <div>
+            <h3>I Wanna Be Yours</h3>
+            <p>Arctic Monkeys</p>
+        </div>
+    </div>
+
+    <audio id="music" controls style="width:100%">
+        <source src="iwannabeyours.mp3" type="audio/mpeg">
+        Brauzer audio dəstəkləmir.
+    </audio>
+</div>
+<div class="card">
+❤️ Söz verirəm ki, səni daha çox sevəcəyəm,
+daha çox dəyər verəcəyəm və hər zaman yanında olacağam.-Sevgilin Fəqandan
+</div>
+
+<div class="footer">
+Hər şeyimsən, Freya ❤️
+</div>
+
+</div>
+
+<script>
+
+function love(){
+document.getElementById("result").innerHTML=
+"🥰 Təşəkkür edirəm sevgilim. Səni çox sevirəm ❤️";
+}
+
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+noBtn.style.position="relative";
+noBtn.style.left=(Math.random()*150-75)+"px";
+noBtn.style.top=(Math.random()*50-25)+"px";
+});
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*5+5)+"s";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+
+document.getElementById("hearts").appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
